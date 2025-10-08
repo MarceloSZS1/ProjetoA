@@ -1,0 +1,91 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>ConectaServiços</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  
+  <div class="header-title">
+    <h1>Encontre o Profissional Ideal</h1>
+    <p>Conecte-se com trabalhadores qualificados próximos a você</p>
+  </div>
+
+  <div class="search-bar">
+    <ion-searchbar placeholder="Buscar por nome, serviço ou habilidade"></ion-searchbar>
+    <ion-item>
+      <ion-select label="Todas as Categorias" interface="popover">
+        <ion-select-option value="eletricista">Eletricista</ion-select-option>
+        <ion-select-option value="pedreiro">Pedreiro</ion-select-option>
+        <ion-select-option value="jardineiro">Jardineiro</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-button expand="block">Buscar</ion-button>
+  </div>
+
+  <ion-card class="filters-card">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="filter-outline" slot="start"></ion-icon>
+        Filtros
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-label>Avaliação Mínima</ion-label>
+        <div class="rating-filter">
+          <ion-icon name="star" [color]="minRating >= 1 ? 'warning' : 'medium'"></ion-icon>
+          <ion-icon name="star" [color]="minRating >= 2 ? 'warning' : 'medium'"></ion-icon>
+          <ion-icon name="star" [color]="minRating >= 3 ? 'warning' : 'medium'"></ion-icon>
+          <ion-icon name="star" [color]="minRating >= 4 ? 'warning' : 'medium'"></ion-icon>
+          <ion-icon name="star" [color]="minRating >= 5 ? 'warning' : 'medium'"></ion-icon>
+        </div>
+        <ion-range [(ngModel)]="minRating" [min]="0" [max]="5" [snaps]="true" [ticks]="false"></ion-range>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-label>Valor Máximo por Hora: R$ {{ maxPrice }}</ion-label>
+        <ion-range [(ngModel)]="maxPrice" [min]="20" [max]="200" [pin]="true"></ion-range>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list>
+    <ion-card *ngFor="let pro of professionals" class="professional-card">
+      <ion-card-header>
+        <div class="header-info">
+          <ion-avatar>
+            <img [src]="pro.avatarUrl" />
+            <ion-icon *ngIf="pro.isVerified" name="checkmark-circle" color="success" class="verified-badge"></ion-icon>
+          </ion-avatar>
+          <div class="name-rating">
+            <ion-card-title>{{ pro.name }}</ion-card-title>
+            <div class="rating">
+              <ion-icon *ngFor="let i of getStars(pro.rating).full" name="star" color="warning"></ion-icon>
+              <ion-icon *ngIf="getStars(pro.rating).half" name="star-half" color="warning"></ion-icon>
+              <ion-icon *ngFor="let i of getStars(pro.rating).empty" name="star-outline" color="warning"></ion-icon>
+              <span>({{ pro.jobCount }} trabalhos)</span>
+            </div>
+          </div>
+        </div>
+        <div class="tags">
+          <ion-chip *ngFor="let tag of pro.tags">{{ tag }}</ion-chip>
+        </div>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{ pro.description }}</p>
+        <div class="details">
+          <span><ion-icon name="cash-outline" slot="start"></ion-icon> R$ {{ pro.price }}/h</span>
+          <span><ion-icon name="time-outline" slot="start"></ion-icon> {{ pro.experience }} anos exp.</span>
+        </div>
+        <div class="actions">
+          <ion-button expand="block">Contatar</ion-button>
+          <ion-button expand="block" fill="clear">Ver Perfil</ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+</ion-content>

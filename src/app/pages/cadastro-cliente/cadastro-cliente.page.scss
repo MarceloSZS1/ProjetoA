@@ -1,0 +1,72 @@
+ion-toolbar {
+  --background: #f4f5f8;
+}
+
+ion-content {
+  --background: #f4f5f8;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  text-align: center;
+  padding: 0 20px 20px 20px;
+}
+
+.header, .form-wrapper, .footer {
+  width: 100%;
+}
+
+.logo-wrapper {
+  background-color: #ffc089;
+  border-radius: 20px;
+  width: 60px;
+  height: 60px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+
+  ion-icon {
+    font-size: 36px;
+    color: #fff;
+  }
+}
+
+h1 { font-size: 24px; font-weight: bold; color: #333; margin: 0; }
+h2 { font-size: 20px; font-weight: bold; color: #333; margin-top: 16px; }
+p { color: #888; margin-bottom: 16px; }
+
+ion-list {
+  background: transparent;
+  padding-top: 10px;
+}
+
+ion-input {
+  margin-bottom: 16px;
+  --border-radius: 12px !important;
+  --background: #fff;
+}
+
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+
+  ion-button {
+    flex: 1; // Faz os botões ocuparem o espaço igualmente
+    height: 48px;
+    --border-radius: 12px;
+  }
+}
+
+.footer {
+  padding-top: 20px;
+  strong {
+    color: #4a79f8;
+    cursor: pointer;
+  }
+}

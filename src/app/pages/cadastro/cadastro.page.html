@@ -1,0 +1,44 @@
+<ion-content [fullscreen]="true">
+  <div class="container">
+    <div class="header">
+      <div class="logo-wrapper">
+        <ion-icon name="build-outline"></ion-icon>
+      </div>
+      <h1>ConectaPro</h1>
+      <p>Conectando profissionais e clientes</p>
+    </div>
+
+    <div class="selection-wrapper">
+      <h2>Como você deseja usar o app?</h2>
+      <p>Escolha uma opção para continuar</p>
+
+      <ion-card button="true" [routerLink]="['/cadastro-cliente']">
+        <ion-item lines="none">
+          <ion-avatar slot="start">
+            <ion-icon name="person-outline"></ion-icon>
+          </ion-avatar>
+          <ion-label>
+            <h2>Sou Cliente</h2>
+            <p>Preciso contratar um profissional</p>
+          </ion-label>
+        </ion-item>
+      </ion-card>
+
+      <ion-card button="true" [routerLink]="['/cadastro-profissional']">
+        <ion-item lines="none">
+          <ion-avatar slot="start">
+            <ion-icon name="briefcase-outline"></ion-icon>
+          </ion-avatar>
+          <ion-label>
+            <h2>Sou Profissional</h2>
+            <p>Quero oferecer meus serviços</p>
+          </ion-label>
+        </ion-item>
+      </ion-card>
+    </div>
+
+    <div class="footer">
+      <p>Já tem uma conta? <a routerLink="/login"><strong>Fazer login</strong></a></p>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,94 @@
+ion-content {
+  --background: #f4f5f8; // Cor de fundo clara
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  text-align: center;
+  padding: 20px;
+}
+
+.header, .selection-wrapper, .footer {
+  width: 100%;
+}
+
+.logo-wrapper {
+  background-color: #ffc089; // Tom de laranja/pêssego
+  border-radius: 20px;
+  width: 80px;
+  height: 80px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 16px;
+
+  ion-icon {
+    font-size: 48px;
+    color: #fff;
+  }
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: bold;
+  color: #333;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: bold;
+  color: #333;
+}
+
+p {
+  color: #888;
+}
+
+ion-card {
+  --background: #fff;
+  border-radius: 16px;
+  box-shadow: none;
+  border: 1px solid #e0e0e0;
+  margin-top: 16px;
+  text-align: left;
+
+  ion-item {
+    --background: transparent;
+  }
+
+  ion-avatar {
+    background: #eef2ff; // Azul claro para cliente
+    border-radius: 12px;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    ion-icon {
+      font-size: 28px;
+      color: #4a79f8; // Azul
+    }
+  }
+
+  &:last-of-type ion-avatar {
+    background: #fff0e1; // Laranja claro para profissional
+    ion-icon {
+      color: #f8994a; // Laranja
+    }
+  }
+
+  h2 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+  }
+}
+
+.footer strong {
+  color: #4a79f8; // Azul
+  cursor: pointer;
+}

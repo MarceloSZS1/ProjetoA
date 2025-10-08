@@ -1,0 +1,17 @@
+<div class="form-wrapper" [formGroup]="credentials">
+  <h2>Cadastro de Profissional</h2>
+  <p>Preencha seus dados para continuar</p>
+
+  <ion-list>
+    <ion-input formControlName="nome" label="Nome Completo" label-placement="floating" fill="outline" placeholder="Digite seu nome"></ion-input>
+    <ion-input formControlName="email" label="E-mail" label-placement="floating" fill="outline" type="email" placeholder="seu@email.com"></ion-input>
+    <ion-input formControlName="telefone" label="Telefone" label-placement="floating" fill="outline" type="tel" placeholder="(00) 00000-0000"></ion-input>
+    <ion-input formControlName="password" label="Senha" label-placement="floating" fill="outline" type="password" placeholder="Mínimo 6 caracteres"></ion-input>
+    <ion-input formControlName="confirmPassword" label="Confirmar Senha" label-placement="floating" fill="outline" type="password" placeholder="Digite a senha novamente"></ion-input>
+  </ion-list>
+
+  <div class="button-group">
+    <ion-button fill="outline" color="medium" [routerLink]="['/cadastro']">Voltar</ion-button>
+    <ion-button color="warning" (click)="register()" [disabled]="!credentials.valid">Cadastrar</ion-button>
+  </div>
+</div>

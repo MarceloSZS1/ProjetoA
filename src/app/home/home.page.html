@@ -1,20 +1,35 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="welcome-page">
+  <div class="background-overlay"></div>
+  <div class="content-wrapper">
+    <div class="tag-label">
+      Conectando profissionais e clientes
+    </div>
+    
+    <h1 class="ion-text-center">
+      Encontre o <br>
+      <span class="highlight">profissional</span> <br>
+      certo perto de você
+    </h1>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <p class="ion-text-center">
+      A plataforma que conecta trabalhadores autônomos e clientes de forma rápida, segura e transparente. Serviços de qualidade a poucos cliques de distância.
+    </p>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <div class="buttons-container">
+      <ion-button 
+        expand="block" 
+        class="gradient-button"
+        (click)="goToLoginPage()"> Encontrar Profissionais
+      </ion-button>
+      
+      <ion-button 
+        expand="block" 
+        class="gradient-button"
+        (click)="goToCadastroPage()">
+        Cadastrar como Profissional
+      </ion-button>
+      
+    </div>
+    
   </div>
 </ion-content>

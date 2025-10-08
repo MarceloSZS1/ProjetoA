@@ -1,0 +1,137 @@
+ion-toolbar {
+  --background: var(--ion-color-light);
+
+  // Adicionado para centralizar o título do app
+  ion-title {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+  }
+}
+
+ion-content {
+  --background: var(--ion-color-light);
+}
+
+.header-title {
+  margin-bottom: 16px;
+  text-align: center; // Adicionado para centralizar os títulos principais
+  h1 { font-size: 26px; font-weight: bold; color: var(--ion-color-primary); }
+  p { color: var(--ion-color-medium-shade); }
+}
+
+.search-bar {
+  ion-searchbar { --border-radius: 10px; }
+  ion-item { --border-radius: 10px; margin-top: 8px; }
+  ion-button { margin-top: 16px; --border-radius: 10px; }
+}
+
+// ... (o resto do seu código SCSS continua igual)
+.filters-card, .professional-card {
+  --background: #fff;
+  border-radius: 16px;
+  margin-top: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.filters-card {
+  ion-card-title { font-size: 18px; font-weight: 600; display: flex; align-items: center; ion-icon { margin-right: 8px; } }
+  .rating-filter { display: flex; margin-left: auto; }
+  ion-range { padding: 0; }
+}
+
+.professional-card {
+  ion-card-header {
+    padding-bottom: 8px;
+    .header-info { display: flex; align-items: center; }
+    ion-avatar { width: 50px; height: 50px; position: relative; }
+    .verified-badge { position: absolute; bottom: -2px; right: -2px; font-size: 20px; }
+    .name-rating { margin-left: 12px; }
+    ion-card-title { font-size: 18px; font-weight: bold; }
+    .rating { display: flex; align-items: center; font-size: 14px; color: #888; span { margin-left: 4px; } ion-icon { font-size: 16px; } }
+    .tags { margin-top: 12px; ion-chip { font-size: 12px; height: 28px; } }
+  }
+  ion-card-content {
+    p { color: #555; }
+    .details { display: flex; justify-content: space-between; color: #333; font-weight: 500; margin-top: 16px; span { display: flex; align-items: center; ion-icon { margin-right: 4px; } } }
+    .actions { display: flex; gap: 10px; margin-top: 16px; ion-button { flex: 1; } }
+  }
+}
+
+ion-menu {
+  --background: #fff;
+}
+
+.menu-header {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  gap: 12px;
+
+  .logo-wrapper {
+    background: var(--ion-color-primary);
+    border-radius: 12px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    ion-icon {
+      font-size: 28px;
+      color: #fff;
+    }
+  }
+
+  h3 {
+    font-weight: bold;
+    margin: 0;
+  }
+  p {
+    font-size: 12px;
+    color: var(--ion-color-medium-shade);
+    margin: 0;
+  }
+}
+
+ion-list-header {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--ion-color-medium);
+  text-transform: uppercase;
+  margin-top: 16px;
+}
+
+.navigation-list {
+  padding-top: 0;
+}
+
+// Estilo para o item de menu selecionado
+ion-item.selected {
+  --background: rgba(var(--ion-color-primary-rgb), 0.1);
+  border-radius: 8px;
+  margin: 0 8px;
+  ion-label {
+    color: var(--ion-color-primary);
+    font-weight: bold;
+  }
+  ion-icon {
+    color: var(--ion-color-primary);
+  }
+}
+
+.status-list {
+  ion-note {
+    font-weight: 600;
+  }
+}
+
+ion-footer {
+  ion-toolbar {
+    --background: #f4f5f8;
+  }
+}

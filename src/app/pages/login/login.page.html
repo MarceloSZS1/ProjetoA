@@ -1,0 +1,39 @@
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="login-container">
+    <div class="header-container ion-text-center">
+      <h1>Olá de novo!</h1>
+      <p>Entre na sua conta para continuar</p>
+    </div>
+
+    <ion-list class="form-list" [formGroup]="credentials">
+      <ion-input
+        formControlName="email" label="E-mail"
+        label-placement="floating"
+        fill="outline"
+        type="email"
+        placeholder="seu@email.com">
+      </ion-input>
+
+      <ion-input
+        formControlName="password" label="Senha"
+        label-placement="floating"
+        fill="outline"
+        type="password"
+        placeholder="Digite sua senha">
+      </ion-input>
+    </ion-list>
+
+    <div class="forgot-password-link">
+      <a href="#">Esqueceu sua senha?</a>
+    </div>
+
+    <ion-button expand="block" class="login-button" (click)="login()" [disabled]="!credentials.valid">
+      Entrar
+    </ion-button>
+
+    <div class="signup-link ion-text-center">
+      <p>Ainda não tem uma conta?</p>
+      <a routerLink="/cadastro">Cadastre-se</a>
+    </div>
+  </div>
+</ion-content>
